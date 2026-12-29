@@ -22,4 +22,4 @@ Then("no hay violaciones de nivel A", async function (this:ScreenplayWorld) {
   const nivelA = this.auditoria!.violations.filter((v) => v.tags.includes('wcag2a'))
   expect(nivelA).toHaveLength(0)
 })
-```[cite: 9]
+
