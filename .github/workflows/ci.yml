@@ -9,6 +9,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      BASE_URL: http://localhost:3000
 
     steps:
       - name: 1. Traer el código
@@ -40,11 +42,18 @@ jobs:
           done
           echo "La app no respondió"; exit 1
 
-      - name: 7. Ejecutar las pruebas
+      - name: 7a. Ejecutar healthcheck
         working-directory: tests
-        env:
-          BASE_URL: http://localhost:3000
-        run: npm test
+        run: |
+          test -f feature/healthcheck.feature
+          npx cucumber-js feature/healthcheck.feature 
+
+
+      - name: 7b. Ejecutar accesibilidad
+        working-directory: tests
+        run: |
+          test -f feature/a11y.feature
+          npx cucumber-js feature/a11y.feature 
 
       - name: 8. Guardar evidencias
         if: always()
