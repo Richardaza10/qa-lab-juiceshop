@@ -45,15 +45,14 @@ jobs:
       - name: 7a. Ejecutar healthcheck
         working-directory: tests
         run: |
-          test -f feature/healthcheck.feature
-          npx cucumber-js feature/healthcheck.feature 
-
+          test -f features/healthcheck.feature
+          npx cucumber-js features/healthcheck.feature
 
       - name: 7b. Ejecutar accesibilidad
         working-directory: tests
         run: |
-          test -f feature/a11y.feature
-          npx cucumber-js feature/a11y.feature 
+          test -f features/a11y.feature
+          npx cucumber-js features/a11y.feature
 
       - name: 8. Guardar evidencias
         if: always()
