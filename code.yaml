@@ -1,0 +1,5 @@
+prompts:
+  - "{{query}}"
+
+providers:
+  - id: python:provider.py

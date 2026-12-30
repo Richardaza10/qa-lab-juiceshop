@@ -1,0 +1,4 @@
+{
+  "typescript.tsdk": "tests/node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
